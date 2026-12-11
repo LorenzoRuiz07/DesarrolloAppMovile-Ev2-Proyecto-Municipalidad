@@ -5,8 +5,9 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
 
-    // 10.0.2.2 es la dirección con la que el emulador de Android Studio llega al localhost del PC
-    private const val URL_BASE = "http://10.0.2.2:8080/"
+    // Base URL del API group "municipalidad" de Xano (usuarios y requerimientos).
+    // Reemplaza REEMPLAZAR por el código de tu grupo, por ejemplo "api:AbCd1234". Debe terminar en "/".
+    private const val URL_BASE = "https://x8ki-letl-twmt.n7.xano.io/api:YKMzIn-u/"
 
     val api: MunicipalidadApi by lazy {
         Retrofit.Builder()

@@ -134,7 +134,7 @@ class NuevoRequerimientoViewModelTest {
 
     @Test
     fun `si el servidor rechaza el requerimiento muestra su mensaje`() {
-        coEvery { repositorio.crear(any()) } throws errorHttp(400, """{"mensaje":"Datos inválidos."}""")
+        coEvery { repositorio.crear(any()) } throws errorHttp(400, """"message":"Datos inválidos."}""")
         completarFormulario()
 
         viewModel.enviar()

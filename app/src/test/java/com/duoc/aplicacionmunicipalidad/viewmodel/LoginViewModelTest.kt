@@ -54,7 +54,7 @@ class LoginViewModelTest {
     @Test
     fun `con credenciales incorrectas muestra el mensaje del servidor`() {
         coEvery { repositorio.iniciarSesion(any(), any()) } throws
-                errorHttp(401, """{"mensaje":"Credenciales incorrectas."}""")
+                errorHttp(401, """{"message":"Credenciales incorrectas."}""")
 
         viewModel.performLogin("operador@sanjoaquin.cl", "mala")
 

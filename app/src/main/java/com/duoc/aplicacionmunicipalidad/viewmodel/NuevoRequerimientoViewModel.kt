@@ -158,7 +158,7 @@ class NuevoRequerimientoViewModel(
                         longitud = s.longitud
                     )
                 )
-                _uiState.update { it.copy(enviando = false, idEnviado = creado.id) }
+                _uiState.update { it.copy(enviando = false, idEnviado = creado.codigo) }
             } catch (error: Exception) {
                 _uiState.update { it.copy(enviando = false, error = mensajeDeError(error)) }
             }

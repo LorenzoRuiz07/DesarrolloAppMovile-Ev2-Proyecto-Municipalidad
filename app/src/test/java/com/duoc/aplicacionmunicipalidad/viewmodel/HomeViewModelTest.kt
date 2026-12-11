@@ -67,12 +67,24 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `los requerimientos visibles se ordenan del mas reciente al mas antiguo`() {
+    fun `los requerimientos visibles van de mas a menos urgente y los resueltos al final`() {
         cargarLista()
 
         val ids = viewModel.uiState.value.visibles.map { it.id }
 
-        assertEquals(listOf("SJ-2026-0002", "SJ-2026-0003", "SJ-2026-0001"), ids)
+        // 0002 es Alta, 0001 es Media y 0003 está resuelto
+        assertEquals(listOf("SJ-2026-0002", "SJ-2026-0001", "SJ-2026-0003"), ids)
+    }
+
+    @Test
+    fun `con la misma prioridad se muestra primero el caso mas reciente`() {
+        coEvery { repositorio.listar(null) } returns listOf(
+            requerimiento("ANTIGUO", prioridad = "Alta", fecha = 1000L),
+            requerimiento("NUEVO", prioridad = "Alta", fecha = 5000L)
+        )
+        viewModel.cargar()
+
+        assertEquals(listOf("NUEVO", "ANTIGUO"), viewModel.uiState.value.visibles.map { it.id })
     }
 
     @Test

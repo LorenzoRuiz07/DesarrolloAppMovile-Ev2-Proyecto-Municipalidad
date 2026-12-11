@@ -1,12 +1,18 @@
 package com.duoc.aplicacionmunicipalidad.model
 
+import com.google.gson.annotations.SerializedName
+
+// ---------------------------------------------------------------------------------------------
+// Datos que Xano devuelve a la app (los campos pueden venir nulos desde el JSON)
+// ---------------------------------------------------------------------------------------------
+
 data class UsuarioRespuesta(
     val rut: String?,
     val nombre: String?,
     val correo: String?,
     val telefono: String?,
     val direccion: String?,
-    val tipoPerfil: String?
+    @SerializedName("tipo_perfil") val tipoPerfil: String?
 ) {
     fun aPerfilUsuario(): PerfilUsuario = PerfilUsuario(
         nombre = nombre.orEmpty(),
@@ -26,16 +32,16 @@ data class RequerimientoRespuesta(
     val categoria: String?,
     val prioridad: String?,
     val estado: String?,
-    val fechaMillis: Long?,
+    @SerializedName("fecha_millis") val fechaMillis: Long?,
     val tipo: String?,
     val descripcion: String?,
-    val evidenciaNombre: String?,
-    val evidenciaDetalle: String?,
-    val rutUsuario: String?,
+    @SerializedName("evidencia_nombre") val evidenciaNombre: String?,
+    @SerializedName("evidencia_detalle") val evidenciaDetalle: String?,
+    @SerializedName("rut_usuario") val rutUsuario: String?,
     val unidad: String?,
-    val derivadoA: String?,
+    @SerializedName("derivado_a") val derivadoA: String?,
     val observacion: String?,
-    val observacionVisible: Boolean?,
+    @SerializedName("observacion_visible") val observacionVisible: Boolean?,
     val latitud: Double?,
     val longitud: Double?
 ) {
@@ -62,4 +68,5 @@ data class RequerimientoRespuesta(
     )
 }
 
-data class ErrorRespuesta(val mensaje: String?)
+/** Xano responde los errores como {"code": "...", "message": "..."} */
+data class ErrorRespuesta(@SerializedName("message") val mensaje: String?)

@@ -1,66 +1,59 @@
-\# Seguridad comunal – Municipalidad de San Joaquín
-
-
+# Seguridad comunal – Municipalidad de San Joaquín
 
 App Android (Kotlin, Jetpack Compose, MVVM) para reportar y dar seguimiento a requerimientos de seguridad comunal.
+Todos los datos (usuarios, requerimientos y puntos de seguridad) se guardan en **Xano**, por lo que son los mismos
+en cualquier computador o teléfono y no se pierden al cerrar la app.
 
+## Integrantes
+- Antonia Inostroza
+- Millaray Peñaloza
+- Lorenzo Ruiz
+- Equipo AMSJ DSY1105
 
+## Funcionalidades
+- Inicio de sesión y registro de usuarios
+- Crear, ver, seguir, editar y eliminar requerimientos (CRUD completo)
+- Semáforo de prioridad (rojo, ámbar y verde): los casos más urgentes aparecen primero y se ven a simple vista
+- Resumen de casos abiertos por prioridad en la pantalla de inicio
+- Gestión de requerimientos por operador, supervisor y administrador
+- Perfil de usuario con foto
+- Puntos de seguridad (Carabineros, Bomberos, Salud) con ruta hacia el punto elegido
+- Recursos nativos: cámara, galería y ubicación (GPS)
 
-\## Integrantes
+## Estructura del proyecto
+```
+app/src/main/java/com/duoc/aplicacionmunicipalidad/
+├── model/       Clases de datos: Requerimiento, PerfilUsuario, solicitudes y respuestas de la API
+├── remote/      Interfaces y clientes Retrofit (Xano)
+├── repository/  Acceso a datos: conversan con remote y entregan el modelo a los ViewModel
+├── viewmodel/   Estado de cada pantalla (StateFlow)
+├── view/        Pantallas en Jetpack Compose
+├── ui/theme/    Colores, tipografía y semáforo de prioridad
+└── util/        Funciones de apoyo (ubicación)
+```
 
-\- Antonia Inostroza
+## Endpoints (Xano)
+**API group `municipalidad`** (usuarios y requerimientos):
 
-\- Millaray Peñaloza
+| Método | Ruta | Uso |
+|---|---|---|
+| POST | `auth/login` | iniciar sesión con correo o RUT |
+| POST | `auth/registro` | registrar un usuario |
+| GET | `usuario/{rut}` | obtener el perfil |
+| PUT | `usuario/{rut}` | actualizar el perfil |
+| GET | `requerimiento` | listar (opcional `rut_usuario`) |
+| GET | `requerimiento/{id}` | ver el detalle |
+| POST | `requerimiento` | crear un requerimiento |
+| PUT | `requerimiento/{id}` | gestionar (estado, unidad, observación) |
+| DELETE | `requerimiento/{id}` | eliminar (administrador) |
 
-\- Lorenzo Ruiz
+**API group de puntos de seguridad:**
+- GET `https://x8ki-letl-twmt.n7.xano.io/api:mvyYdc1k/puntos_seguridad`
 
-\- Equipo AMSJ DSY1105
+La configuración de Xano (tablas y endpoints) está en [`GUIA_XANO.md`](GUIA_XANO.md).
 
-
-
-\## Funcionalidades
-
-\- Inicio de sesión y registro de usuarios
-
-\- Crear, ver, seguir, editar y eliminar requerimientos (CRUD completo)
-
-\- Gestión de requerimientos por operador, supervisor y administrador
-
-\- Perfil de usuario con foto
-
-\- Puntos de seguridad (Carabineros, Bomberos, Salud) desde API externa
-
-\- Recursos nativos: cámara y galería
-
-
-
-\## Endpoints
-
-\*\*Microservicio propio (Spring Boot + MySQL)\*\*, repositorio `municipalidad-api`:
-
-\- POST /auth/login · POST /auth/registro
-
-\- GET/PUT /usuarios/{rut}
-
-\- GET/POST /requerimientos · GET /requerimientos/{id}
-
-\- PUT /requerimientos/{id}/gestion · DELETE /requerimientos/{id}
-
-
-
-\*\*API externa (Xano):\*\*
-
-\- GET https://x8ki-letl-twmt.n7.xano.io/api:mvyYdc1k/puntos\_seguridad
-
-
-
-\## Cómo ejecutar
-
-1\. Backend: `docker compose up --build` (puerto 8080).
-
-2\. Abrir el proyecto en Android Studio y ejecutar en el emulador (usa 10.0.2.2:8080).
-
-3\. Usuario de prueba: 12.345.678-5 / 123456.
-
-4\. APK firmado: `.\\gradlew.bat assembleRelease` con `keystore/municipalidad.jks` (alias municipalidad).
-
+## Cómo ejecutar
+1. Abrir el proyecto en Android Studio y ejecutarlo en un emulador o teléfono con internet.
+2. Usuarios de prueba (clave `123456`): `12.345.678-5` (residente), operador, supervisor y administrador.
+3. APK firmado: `.\gradlew.bat assembleRelease` con `keystore/municipalidad.jks` (alias `municipalidad`).
+4. Pruebas unitarias: `.\gradlew.bat testDebugUnitTest`.

@@ -3,6 +3,7 @@ package com.duoc.aplicacionmunicipalidad.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
+import com.duoc.aplicacionmunicipalidad.model.ordenarPorUrgencia
 import com.duoc.aplicacionmunicipalidad.repository.RequerimientoRepository
 import com.duoc.aplicacionmunicipalidad.repository.mensajeDeError
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,12 +30,12 @@ data class HomeUiState(
                         r.titulo.contains(consulta, ignoreCase = true) ||
                         r.lugar.contains(consulta, ignoreCase = true) ||
                         r.sector.contains(consulta, ignoreCase = true) ||
-                        r.id.contains(consulta, ignoreCase = true)
+                        r.codigo.contains(consulta, ignoreCase = true)
             }
             .filter { filtroEstado == null || it.estado == filtroEstado }
             .filter { filtroCategoria == null || it.categoria == filtroCategoria }
             .filter { filtroPrioridad == null || it.prioridad == filtroPrioridad }
-            .sortedByDescending { it.fechaMillis }
+            .ordenarPorUrgencia()
 }
 
 class HomeViewModel(

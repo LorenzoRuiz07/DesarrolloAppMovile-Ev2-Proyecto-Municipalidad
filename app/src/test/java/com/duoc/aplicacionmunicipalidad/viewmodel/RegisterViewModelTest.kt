@@ -130,7 +130,7 @@ class RegisterViewModelTest {
     @Test
     fun `si el rut ya existe muestra el mensaje del servidor`() {
         coEvery { repositorio.registrar(any()) } throws
-                errorHttp(409, """{"mensaje":"Ya existe un usuario registrado con este RUT."}""")
+                errorHttp(409, """"message":"Ya existe un usuario registrado con este RUT."}""")
 
         registrar()
 

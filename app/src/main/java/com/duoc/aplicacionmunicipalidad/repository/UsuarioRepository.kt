@@ -7,7 +7,7 @@ import com.duoc.aplicacionmunicipalidad.remote.MunicipalidadApi
 import com.duoc.aplicacionmunicipalidad.model.RegistroSolicitud
 import com.duoc.aplicacionmunicipalidad.remote.RetrofitClient
 
-/** Usuarios y autenticación a través del microservicio. Lanza excepciones si la red falla. */
+/** Usuarios y autenticación a través de Xano. Lanza excepciones si la red falla. */
 class UsuarioRepository(
     private val api: MunicipalidadApi = RetrofitClient.api
 ) {

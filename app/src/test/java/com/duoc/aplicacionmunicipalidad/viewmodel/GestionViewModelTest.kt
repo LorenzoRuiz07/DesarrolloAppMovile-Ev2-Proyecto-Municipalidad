@@ -72,7 +72,7 @@ class GestionViewModelTest {
 
     @Test
     fun `si no se encuentra el requerimiento queda como no encontrado`() {
-        coEvery { repositorio.obtener("X") } throws errorHttp(404, """{"mensaje":"No existe."}""")
+        coEvery { repositorio.obtener("X") } throws errorHttp(404, """{"message":"No existe."}""")
 
         viewModel.cargar("X")
 

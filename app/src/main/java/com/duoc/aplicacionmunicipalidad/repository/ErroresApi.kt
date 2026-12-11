@@ -7,7 +7,7 @@ import retrofit2.HttpException
 
 /**
  * Convierte cualquier error de red en un texto que se pueda mostrar al usuario.
- * El microservicio responde los errores como {"mensaje": "..."}.
+ * Xano responde los errores como {"code": "...", "message": "..."}.
  */
 fun mensajeDeError(error: Throwable): String = when (error) {
     is HttpException -> {
@@ -19,6 +19,6 @@ fun mensajeDeError(error: Throwable): String = when (error) {
         }
         mensajeServidor ?: "El servidor respondió con un error (${error.code()})."
     }
-    is IOException -> "No se pudo conectar con el servidor. Revisa que el backend esté encendido."
+    is IOException -> "No se pudo conectar con el servidor. Revisa tu conexión a internet."
     else -> "Ocurrió un error inesperado."
 }

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
 import com.duoc.aplicacionmunicipalidad.model.SesionUsuario
+import com.duoc.aplicacionmunicipalidad.model.ordenarPorUrgencia
 import com.duoc.aplicacionmunicipalidad.repository.RequerimientoRepository
 import com.duoc.aplicacionmunicipalidad.repository.mensajeDeError
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,7 +29,7 @@ data class MisCasosUiState(
                     else -> true
                 }
             }
-            .sortedByDescending { it.fechaMillis }
+            .ordenarPorUrgencia()
 }
 
 class MisCasosViewModel(

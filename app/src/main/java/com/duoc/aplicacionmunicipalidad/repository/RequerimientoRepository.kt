@@ -6,7 +6,7 @@ import com.duoc.aplicacionmunicipalidad.remote.MunicipalidadApi
 import com.duoc.aplicacionmunicipalidad.model.NuevoRequerimientoSolicitud
 import com.duoc.aplicacionmunicipalidad.remote.RetrofitClient
 
-/** Accede a los requerimientos que guarda el microservicio. Lanza excepciones si la red falla. */
+/** Accede a los requerimientos guardados en Xano. Lanza excepciones si la red falla. */
 class RequerimientoRepository(
     private val api: MunicipalidadApi = RetrofitClient.api
 ) {

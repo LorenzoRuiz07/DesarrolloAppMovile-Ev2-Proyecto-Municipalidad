@@ -10,7 +10,7 @@ class ErroresApiTest {
 
     @Test
     fun `un error http con mensaje del servidor devuelve ese mensaje`() {
-        val error = errorHttp(401, """{"mensaje":"Credenciales incorrectas."}""")
+        val error = errorHttp(401, """{"message":"Credenciales incorrectas."}""")
 
         assertEquals("Credenciales incorrectas.", mensajeDeError(error))
     }
