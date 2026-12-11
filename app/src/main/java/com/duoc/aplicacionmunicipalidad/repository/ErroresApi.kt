@@ -1,6 +1,6 @@
 package com.duoc.aplicacionmunicipalidad.repository
 
-import com.duoc.aplicacionmunicipalidad.remote.ErrorRespuesta
+import com.duoc.aplicacionmunicipalidad.model.ErrorRespuesta
 import com.google.gson.Gson
 import java.io.IOException
 import retrofit2.HttpException

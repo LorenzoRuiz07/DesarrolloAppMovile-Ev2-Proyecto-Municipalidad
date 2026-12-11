@@ -3,7 +3,7 @@ package com.duoc.aplicacionmunicipalidad.viewmodel
 import com.duoc.aplicacionmunicipalidad.ReglaDispatcherPrincipal
 import com.duoc.aplicacionmunicipalidad.errorHttp
 import com.duoc.aplicacionmunicipalidad.model.PerfilUsuario
-import com.duoc.aplicacionmunicipalidad.remote.RegistroSolicitud
+import com.duoc.aplicacionmunicipalidad.model.RegistroSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.UsuarioRepository
 import io.mockk.coEvery
 import io.mockk.coVerify

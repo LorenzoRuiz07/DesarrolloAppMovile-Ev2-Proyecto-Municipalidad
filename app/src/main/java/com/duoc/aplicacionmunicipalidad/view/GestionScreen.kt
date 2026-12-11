@@ -39,6 +39,8 @@ import com.duoc.aplicacionmunicipalidad.model.fechaRegistro
 import com.duoc.aplicacionmunicipalidad.model.siguienteEtapa
 import com.duoc.aplicacionmunicipalidad.model.unidadResponsable
 import com.duoc.aplicacionmunicipalidad.viewmodel.GestionViewModel
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoPrioridad
 
 @Composable
 fun GestionScreen(

@@ -44,6 +44,8 @@ import com.duoc.aplicacionmunicipalidad.model.tituloEstado
 import com.duoc.aplicacionmunicipalidad.model.ultimaActualizacion
 import com.duoc.aplicacionmunicipalidad.model.unidadResponsable
 import com.duoc.aplicacionmunicipalidad.viewmodel.SeguimientoViewModel
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoPrioridad
 
 @Composable
 fun SeguimientoScreen(
@@ -463,17 +465,6 @@ fun SeguimientoScreen(
     }
 }
 
- fun colorFondoPrioridad(prioridad: String): Color = when (prioridad) {
-    "Alta" -> Color(0xFFFFDAD6)
-    "Media" -> Color(0xFFFFE5BF)
-    else -> Color(0xFFE3EAE6)
-}
-
- fun colorTextoPrioridad(prioridad: String): Color = when (prioridad) {
-    "Alta" -> Color(0xFF8C1D18)
-    "Media" -> Color(0xFF6B4300)
-    else -> Color(0xFF3F4A46)
-}
 
 // Una fila con ícono, etiqueta y valor
 @Composable

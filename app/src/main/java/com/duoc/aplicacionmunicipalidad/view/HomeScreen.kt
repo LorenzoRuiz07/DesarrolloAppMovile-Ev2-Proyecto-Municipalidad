@@ -86,6 +86,8 @@ import com.duoc.aplicacionmunicipalidad.ui.theme.MapaFondo
 import com.duoc.aplicacionmunicipalidad.ui.theme.MapaZona
 import com.duoc.aplicacionmunicipalidad.viewmodel.HomeUiState
 import com.duoc.aplicacionmunicipalidad.viewmodel.HomeViewModel
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoPrioridad
 
 //Pantalla principal
 @Composable

@@ -1,10 +1,10 @@
 package com.duoc.aplicacionmunicipalidad.repository
 
-import com.duoc.aplicacionmunicipalidad.remote.ActualizarUsuarioSolicitud
-import com.duoc.aplicacionmunicipalidad.remote.LoginSolicitud
+import com.duoc.aplicacionmunicipalidad.model.ActualizarUsuarioSolicitud
+import com.duoc.aplicacionmunicipalidad.model.LoginSolicitud
 import com.duoc.aplicacionmunicipalidad.remote.MunicipalidadApi
-import com.duoc.aplicacionmunicipalidad.remote.RegistroSolicitud
-import com.duoc.aplicacionmunicipalidad.remote.UsuarioRespuesta
+import com.duoc.aplicacionmunicipalidad.model.RegistroSolicitud
+import com.duoc.aplicacionmunicipalidad.model.UsuarioRespuesta
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest

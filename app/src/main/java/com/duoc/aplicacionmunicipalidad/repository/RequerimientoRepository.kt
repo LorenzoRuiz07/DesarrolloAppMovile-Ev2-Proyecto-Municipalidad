@@ -1,9 +1,9 @@
 package com.duoc.aplicacionmunicipalidad.repository
 
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
-import com.duoc.aplicacionmunicipalidad.remote.GestionSolicitud
+import com.duoc.aplicacionmunicipalidad.model.GestionSolicitud
 import com.duoc.aplicacionmunicipalidad.remote.MunicipalidadApi
-import com.duoc.aplicacionmunicipalidad.remote.NuevoRequerimientoSolicitud
+import com.duoc.aplicacionmunicipalidad.model.NuevoRequerimientoSolicitud
 import com.duoc.aplicacionmunicipalidad.remote.RetrofitClient
 
 /** Accede a los requerimientos que guarda el microservicio. Lanza excepciones si la red falla. */

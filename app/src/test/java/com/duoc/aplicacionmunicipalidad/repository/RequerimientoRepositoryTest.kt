@@ -1,9 +1,9 @@
 package com.duoc.aplicacionmunicipalidad.repository
 
-import com.duoc.aplicacionmunicipalidad.remote.GestionSolicitud
+import com.duoc.aplicacionmunicipalidad.model.GestionSolicitud
 import com.duoc.aplicacionmunicipalidad.remote.MunicipalidadApi
-import com.duoc.aplicacionmunicipalidad.remote.NuevoRequerimientoSolicitud
-import com.duoc.aplicacionmunicipalidad.remote.RequerimientoRespuesta
+import com.duoc.aplicacionmunicipalidad.model.NuevoRequerimientoSolicitud
+import com.duoc.aplicacionmunicipalidad.model.RequerimientoRespuesta
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify

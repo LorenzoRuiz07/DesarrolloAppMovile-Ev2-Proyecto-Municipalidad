@@ -5,7 +5,7 @@ import com.duoc.aplicacionmunicipalidad.errorHttp
 import com.duoc.aplicacionmunicipalidad.model.PerfilUsuario
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
 import com.duoc.aplicacionmunicipalidad.model.SesionUsuario
-import com.duoc.aplicacionmunicipalidad.remote.NuevoRequerimientoSolicitud
+import com.duoc.aplicacionmunicipalidad.model.NuevoRequerimientoSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.RequerimientoRepository
 import io.mockk.coEvery
 import io.mockk.coVerify

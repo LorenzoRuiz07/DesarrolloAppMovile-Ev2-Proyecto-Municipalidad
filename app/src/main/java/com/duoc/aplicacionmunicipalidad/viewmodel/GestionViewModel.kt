@@ -8,7 +8,7 @@ import com.duoc.aplicacionmunicipalidad.model.Requerimiento
 import com.duoc.aplicacionmunicipalidad.model.SesionUsuario
 import com.duoc.aplicacionmunicipalidad.model.construirEtapas
 import com.duoc.aplicacionmunicipalidad.model.unidadResponsable
-import com.duoc.aplicacionmunicipalidad.remote.GestionSolicitud
+import com.duoc.aplicacionmunicipalidad.model.GestionSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.RequerimientoRepository
 import com.duoc.aplicacionmunicipalidad.repository.mensajeDeError
 import kotlinx.coroutines.flow.MutableStateFlow
