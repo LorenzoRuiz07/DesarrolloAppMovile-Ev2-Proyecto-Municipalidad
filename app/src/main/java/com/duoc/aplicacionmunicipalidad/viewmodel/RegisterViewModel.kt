@@ -2,7 +2,7 @@ package com.duoc.aplicacionmunicipalidad.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.duoc.aplicacionmunicipalidad.remote.RegistroSolicitud
+import com.duoc.aplicacionmunicipalidad.model.RegistroSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.UsuarioRepository
 import com.duoc.aplicacionmunicipalidad.repository.mensajeDeError
 import kotlinx.coroutines.flow.MutableStateFlow

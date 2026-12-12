@@ -5,7 +5,7 @@ import com.duoc.aplicacionmunicipalidad.errorHttp
 import com.duoc.aplicacionmunicipalidad.model.PerfilUsuario
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
 import com.duoc.aplicacionmunicipalidad.model.SesionUsuario
-import com.duoc.aplicacionmunicipalidad.remote.NuevoRequerimientoSolicitud
+import com.duoc.aplicacionmunicipalidad.model.NuevoRequerimientoSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.RequerimientoRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -134,7 +134,7 @@ class NuevoRequerimientoViewModelTest {
 
     @Test
     fun `si el servidor rechaza el requerimiento muestra su mensaje`() {
-        coEvery { repositorio.crear(any()) } throws errorHttp(400, """{"mensaje":"Datos inválidos."}""")
+        coEvery { repositorio.crear(any()) } throws errorHttp(400, """"message":"Datos inválidos."}""")
         completarFormulario()
 
         viewModel.enviar()

@@ -38,6 +38,8 @@ import com.duoc.aplicacionmunicipalidad.model.UNIDADES
 import com.duoc.aplicacionmunicipalidad.model.fechaRegistro
 import com.duoc.aplicacionmunicipalidad.model.siguienteEtapa
 import com.duoc.aplicacionmunicipalidad.model.unidadResponsable
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoPrioridad
 import com.duoc.aplicacionmunicipalidad.viewmodel.GestionViewModel
 
 @Composable
@@ -98,7 +100,7 @@ fun GestionScreen(
                                     type = "text/plain"
                                     putExtra(
                                         Intent.EXTRA_TEXT,
-                                        "Requerimiento ${r.id}: ${r.titulo}. Estado: ${r.estado}."
+                                        "Requerimiento ${r.codigo}: ${r.titulo}. Estado: ${r.estado}."
                                     )
                                 }
                                 context.startActivity(Intent.createChooser(intent, "Compartir resumen"))
@@ -163,7 +165,7 @@ fun GestionScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = r.id,
+                            text = r.codigo,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

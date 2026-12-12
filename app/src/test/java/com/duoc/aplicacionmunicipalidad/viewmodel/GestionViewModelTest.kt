@@ -5,7 +5,7 @@ import com.duoc.aplicacionmunicipalidad.errorHttp
 import com.duoc.aplicacionmunicipalidad.errorSinConexion
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
 import com.duoc.aplicacionmunicipalidad.model.SesionUsuario
-import com.duoc.aplicacionmunicipalidad.remote.GestionSolicitud
+import com.duoc.aplicacionmunicipalidad.model.GestionSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.RequerimientoRepository
 import io.mockk.Runs
 import io.mockk.coEvery
@@ -72,7 +72,7 @@ class GestionViewModelTest {
 
     @Test
     fun `si no se encuentra el requerimiento queda como no encontrado`() {
-        coEvery { repositorio.obtener("X") } throws errorHttp(404, """{"mensaje":"No existe."}""")
+        coEvery { repositorio.obtener("X") } throws errorHttp(404, """{"message":"No existe."}""")
 
         viewModel.cargar("X")
 

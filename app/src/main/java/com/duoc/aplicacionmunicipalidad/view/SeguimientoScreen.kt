@@ -43,6 +43,8 @@ import com.duoc.aplicacionmunicipalidad.model.mensajeEstado
 import com.duoc.aplicacionmunicipalidad.model.tituloEstado
 import com.duoc.aplicacionmunicipalidad.model.ultimaActualizacion
 import com.duoc.aplicacionmunicipalidad.model.unidadResponsable
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoPrioridad
 import com.duoc.aplicacionmunicipalidad.viewmodel.SeguimientoViewModel
 
 @Composable
@@ -89,7 +91,7 @@ fun SeguimientoScreen(
                             type = "text/plain"
                             putExtra(
                                 Intent.EXTRA_TEXT,
-                                "Requerimiento ${r.id}: ${r.titulo}. Estado: ${r.estado}. " +
+                                "Requerimiento ${r.codigo}: ${r.titulo}. Estado: ${r.estado}. " +
                                         "Municipalidad de San Joaquín"
                             )
                         }
@@ -162,7 +164,7 @@ fun SeguimientoScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = r.id,
+                            text = r.codigo,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -461,18 +463,6 @@ fun SeguimientoScreen(
             )
         }
     }
-}
-
- fun colorFondoPrioridad(prioridad: String): Color = when (prioridad) {
-    "Alta" -> Color(0xFFFFDAD6)
-    "Media" -> Color(0xFFFFE5BF)
-    else -> Color(0xFFE3EAE6)
-}
-
- fun colorTextoPrioridad(prioridad: String): Color = when (prioridad) {
-    "Alta" -> Color(0xFF8C1D18)
-    "Media" -> Color(0xFF6B4300)
-    else -> Color(0xFF3F4A46)
 }
 
 // Una fila con ícono, etiqueta y valor

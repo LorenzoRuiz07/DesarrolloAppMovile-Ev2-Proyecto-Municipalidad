@@ -4,7 +4,7 @@ package com.duoc.aplicacionmunicipalidad.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.duoc.aplicacionmunicipalidad.model.SesionUsuario
-import com.duoc.aplicacionmunicipalidad.remote.NuevoRequerimientoSolicitud
+import com.duoc.aplicacionmunicipalidad.model.NuevoRequerimientoSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.RequerimientoRepository
 import com.duoc.aplicacionmunicipalidad.repository.mensajeDeError
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -158,7 +158,7 @@ class NuevoRequerimientoViewModel(
                         longitud = s.longitud
                     )
                 )
-                _uiState.update { it.copy(enviando = false, idEnviado = creado.id) }
+                _uiState.update { it.copy(enviando = false, idEnviado = creado.codigo) }
             } catch (error: Exception) {
                 _uiState.update { it.copy(enviando = false, error = mensajeDeError(error)) }
             }

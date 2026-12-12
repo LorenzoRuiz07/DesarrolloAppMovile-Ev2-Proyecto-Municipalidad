@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
 import com.duoc.aplicacionmunicipalidad.viewmodel.MisCasosViewModel
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoPrioridad
 
 @Composable
 fun MisCasosScreen(

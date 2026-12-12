@@ -88,7 +88,8 @@ class MisCasosViewModelTest {
         )
         viewModel.cargar()
 
-        assertEquals(listOf("B", "C", "A"), viewModel.uiState.value.visibles.map { it.id })
+        // Los casos abiertos van primero (más reciente antes) y el resuelto queda al final
+        assertEquals(listOf("B", "A", "C"), viewModel.uiState.value.visibles.map { it.id })
 
         viewModel.onFiltroChange("En curso")
         assertEquals(listOf("B", "A"), viewModel.uiState.value.visibles.map { it.id })

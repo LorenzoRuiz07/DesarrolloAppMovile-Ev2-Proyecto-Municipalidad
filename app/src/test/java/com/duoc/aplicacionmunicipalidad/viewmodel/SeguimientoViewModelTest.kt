@@ -41,7 +41,7 @@ class SeguimientoViewModelTest {
     @Test
     fun `si el requerimiento no existe queda como no encontrado`() {
         coEvery { repositorio.obtener("NO-EXISTE") } throws
-                errorHttp(404, """{"mensaje":"No existe el requerimiento."}""")
+                errorHttp(404, """"message":"No existe el requerimiento."}""")
 
         viewModel.cargar("NO-EXISTE")
 

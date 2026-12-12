@@ -3,7 +3,7 @@ package com.duoc.aplicacionmunicipalidad.viewmodel
 import com.duoc.aplicacionmunicipalidad.ReglaDispatcherPrincipal
 import com.duoc.aplicacionmunicipalidad.errorHttp
 import com.duoc.aplicacionmunicipalidad.model.PerfilUsuario
-import com.duoc.aplicacionmunicipalidad.remote.RegistroSolicitud
+import com.duoc.aplicacionmunicipalidad.model.RegistroSolicitud
 import com.duoc.aplicacionmunicipalidad.repository.UsuarioRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -130,7 +130,7 @@ class RegisterViewModelTest {
     @Test
     fun `si el rut ya existe muestra el mensaje del servidor`() {
         coEvery { repositorio.registrar(any()) } throws
-                errorHttp(409, """{"mensaje":"Ya existe un usuario registrado con este RUT."}""")
+                errorHttp(409, """"message":"Ya existe un usuario registrado con este RUT."}""")
 
         registrar()
 

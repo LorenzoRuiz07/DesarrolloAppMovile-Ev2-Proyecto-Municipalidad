@@ -9,6 +9,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -79,6 +80,11 @@ import com.duoc.aplicacionmunicipalidad.model.CATEGORIAS
 import com.duoc.aplicacionmunicipalidad.model.ESTADOS
 import com.duoc.aplicacionmunicipalidad.model.PRIORIDADES
 import com.duoc.aplicacionmunicipalidad.model.Requerimiento
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoEstado
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorFondoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorSemaforoPrioridad
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoEstado
+import com.duoc.aplicacionmunicipalidad.ui.theme.colorTextoPrioridad
 import com.duoc.aplicacionmunicipalidad.model.SesionUsuario
 import com.duoc.aplicacionmunicipalidad.ui.theme.AplicacionMuniSanJoaquinTheme
 import com.duoc.aplicacionmunicipalidad.ui.theme.MapaCalle
@@ -290,6 +296,7 @@ fun HomeContent(
                         )
                     }
                 } else {
+                    item { ResumenPrioridades(visibles) }
                     items(visibles, key = { it.id }) { requerimiento ->
                         RequerimientoCard(
                             requerimiento = requerimiento,
@@ -673,6 +680,11 @@ fun RequerimientoCard(
     destacado: Boolean,
     onClick: () -> Unit
 ) {
+    val resuelto = requerimiento.estado == "Resuelto"
+    // La barra lateral muestra la urgencia de un vistazo; un caso resuelto ya no es urgente
+    val colorBarra = if (resuelto) MaterialTheme.colorScheme.outlineVariant
+    else colorSemaforoPrioridad(requerimiento.prioridad)
+
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
@@ -683,97 +695,182 @@ fun RequerimientoCard(
             else MaterialTheme.colorScheme.outlineVariant
         )
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                EstadoChip(requerimiento.estado)
-                Text(
-                    text = requerimiento.id,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+        Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+            Box(
+                modifier = Modifier
+                    .width(6.dp)
+                    .fillMaxHeight()
+                    .background(colorBarra)
+            )
+
+            Column(modifier = Modifier.weight(1f).padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    EstadoChip(requerimiento.estado)
+                    Text(
+                        text = requerimiento.codigo,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                Spacer(Modifier.height(16.dp))
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = requerimiento.titulo,
+                        fontSize = 20.sp,
+                        lineHeight = 26.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = Icons.Outlined.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Outlined.LocationOn,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = "${requerimiento.lugar} · ${requerimiento.sector}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                Spacer(Modifier.height(12.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = requerimiento.categoria,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        PrioridadChip(requerimiento.prioridad)
+                    }
+                    Text(
+                        text = requerimiento.fechaFormateada,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
+        }
+    }
+}
 
-            Spacer(Modifier.height(16.dp))
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = requerimiento.titulo,
-                    fontSize = 20.sp,
-                    lineHeight = 26.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
-                Icon(
-                    imageVector = Icons.Outlined.ChevronRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Spacer(Modifier.height(10.dp))
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Outlined.LocationOn,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = "${requerimiento.lugar} · ${requerimiento.sector}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Spacer(Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = "${requerimiento.categoria} · ${requerimiento.prioridad}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = requerimiento.fechaFormateada,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+/** Etiqueta de prioridad con el color del semáforo y el nombre escrito (no depende solo del color). */
+@Composable
+private fun PrioridadChip(prioridad: String) {
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = colorFondoPrioridad(prioridad)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(colorSemaforoPrioridad(prioridad))
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = "Prioridad ${prioridad.lowercase()}",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = colorTextoPrioridad(prioridad)
+            )
         }
     }
 }
 
 @Composable
 private fun EstadoChip(estado: String) {
-    val colorFondo = when (estado) {
-        "En atención" -> MaterialTheme.colorScheme.primaryContainer
-        "Resuelto" -> Color.White
-        else -> MaterialTheme.colorScheme.surfaceVariant
-    }
     Surface(
         shape = RoundedCornerShape(10.dp),
-        color = colorFondo,
-        border = if (estado == "Resuelto") {
-            BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
-        } else null
+        color = colorFondoEstado(estado)
     ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (estado == "Resuelto") {
+                Icon(
+                    imageVector = Icons.Filled.Check,
+                    contentDescription = null,
+                    tint = colorTextoEstado(estado),
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(Modifier.width(4.dp))
+            }
+            Text(
+                text = estado,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Medium,
+                color = colorTextoEstado(estado)
+            )
+        }
+    }
+}
+
+/** Resumen en la pantalla de inicio: cuántos casos abiertos hay de cada prioridad. */
+@Composable
+private fun ResumenPrioridades(requerimientos: List<Requerimiento>) {
+    val abiertos = requerimientos.filter { it.estado != "Resuelto" }
+
+    Column {
         Text(
-            text = estado,
+            text = "Casos abiertos por prioridad",
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PRIORIDADES.forEach { prioridad ->
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = colorFondoPrioridad(prioridad),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                        Text(
+                            text = abiertos.count { it.prioridad == prioridad }.toString(),
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colorTextoPrioridad(prioridad)
+                        )
+                        Text(
+                            text = prioridad,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colorTextoPrioridad(prioridad)
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
